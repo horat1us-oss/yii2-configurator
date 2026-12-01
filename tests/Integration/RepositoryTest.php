@@ -45,7 +45,7 @@ class RepositoryTest extends TestCase
         $this->repository->set('test', 'title', 'Hello', 42);
 
         $count = History::find()->andWhere(['key' => 'test.title'])->count();
-        $this->assertSame(1, (int)$count);
+        $this->assertSame(1, (int) $count);
 
         $record = History::find()->andWhere(['key' => 'test.title'])->one();
         $this->assertSame('Hello', $record->value);
@@ -58,10 +58,10 @@ class RepositoryTest extends TestCase
         $this->repository->set('test', 'title', 'Second');
 
         $count = Entry::find()->andWhere(['key' => 'test.title'])->count();
-        $this->assertSame(1, (int)$count);
+        $this->assertSame(1, (int) $count);
 
         $historyCount = History::find()->andWhere(['key' => 'test.title'])->count();
-        $this->assertSame(2, (int)$historyCount);
+        $this->assertSame(2, (int) $historyCount);
     }
 
     public function testLoadModuleReadsFromDb(): void
@@ -93,7 +93,7 @@ class RepositoryTest extends TestCase
         $historyCount = History::find()
             ->andWhere(['in', 'key', ['test.title', 'test.active', 'test.limit']])
             ->count();
-        $this->assertSame(3, (int)$historyCount);
+        $this->assertSame(3, (int) $historyCount);
     }
 
     public function testGetModuleHistoryReturnsPaginatedResults(): void

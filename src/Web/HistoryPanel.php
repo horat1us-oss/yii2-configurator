@@ -38,7 +38,7 @@ class HistoryPanel extends Http\Panel
             [['page', 'perPage'], 'integer', 'min' => 1],
             [['page'], 'default', 'value' => 1],
             [['perPage'], 'default', 'value' => 20],
-            [['perPage'], 'filter', 'filter' => fn($v) => min((int)$v, 100)],
+            [['perPage'], 'filter', 'filter' => fn($v) => min((int) $v, 100)],
         ];
     }
 
@@ -58,7 +58,7 @@ class HistoryPanel extends Http\Panel
                 'total'     => $total,
                 'page'      => $this->page,
                 'perPage'   => $this->perPage,
-                'pageCount' => $total > 0 ? (int)ceil($total / $this->perPage) : 0,
+                'pageCount' => $total > 0 ? (int) ceil($total / $this->perPage) : 0,
             ],
         ];
     }

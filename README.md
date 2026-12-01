@@ -1,5 +1,11 @@
 # horat1us/yii2-configurator
 
+[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-configurator/version)](https://packagist.org/packages/horat1us/yii2-configurator)
+[![Total Downloads](https://poser.pugx.org/horat1us/yii2-configurator/downloads)](https://packagist.org/packages/horat1us/yii2-configurator)
+[![Test & Lint](https://github.com/horat1us-oss/yii2-configurator/actions/workflows/php.yml/badge.svg?branch=main)](https://github.com/horat1us-oss/yii2-configurator/actions/workflows/php.yml)
+[![codecov](https://codecov.io/gh/horat1us-oss/yii2-configurator/branch/main/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-configurator)
+[![License](https://poser.pugx.org/horat1us/yii2-configurator/license)](https://packagist.org/packages/horat1us/yii2-configurator)
+
 Runtime configuration management for Yii2 applications. Stores per-module key-value settings in PostgreSQL with a full change history. Exposes a REST API and CLI commands for reading and writing values.
 
 ## Installation
@@ -692,7 +698,7 @@ class UserSerializer implements \Horat1us\Yii\Configurator\UserSerializerInterfa
 ### Unit tests (no DB required)
 
 ```bash
-composer test:unit
+composer test -- --testsuite Unit
 ```
 
 ### Integration tests (requires PostgreSQL)
@@ -706,7 +712,7 @@ docker-compose up -d
 Run:
 
 ```bash
-composer test:integration
+composer test -- --testsuite Integration
 ```
 
 Or with custom DB credentials:

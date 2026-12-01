@@ -102,7 +102,7 @@ abstract class Module extends Model implements AttributeValuesLabels
             try {
                 parent::setAttributes([$name => $value], $safeOnly);
             } catch (\TypeError) {
-                $this->assignmentErrors[$name] = $this->assignmentError((string)$name, $value);
+                $this->assignmentErrors[$name] = $this->assignmentError((string) $name, $value);
             }
         }
     }

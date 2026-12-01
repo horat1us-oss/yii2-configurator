@@ -9,13 +9,13 @@
         "horat1us/yii2-migration-bootstrap": "^1.2",
         "horat1us/yii2-model-schema": "^2.2",
         "wearesho-team/yii-http": "^1.15",
-        "yiisoft/yii2": "^2.0.31"
+        "yiisoft/yii2": "^2.0.53"
     },
     "require-dev": {
-        "horat1us/yii2-asset-free": "^1.0",
-        "phpunit/phpunit": "^11.0",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "horat1us/yii2-asset-free": "^1.0.1",
         "phpstan/phpstan": "^2.0",
-        "squizlabs/php_codesniffer": "^3.5"
+        "phpunit/phpunit": "^13.4"
     },
     "license": "MIT",
     "authors": [
@@ -39,16 +39,19 @@
         ]
     },
     "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.1"
+        },
         "allow-plugins": {
             "yiisoft/yii2-composer": true
         }
     },
     "scripts": {
+        "lint": "php-cs-fixer check --diff",
+        "fix": "php-cs-fixer fix",
         "test": "phpunit",
-        "test:unit": "phpunit --testsuite Unit",
-        "test:integration": "phpunit --testsuite Integration",
-        "lint": "phpcs --standard=PSR12 ./src ./tests",
-        "phpcbf": "phpcbf --standard=PSR12 ./src ./tests",
-        "analyse": "phpstan analyse"
+        "cover": "phpunit --coverage-clover=coverage.xml",
+        "analyse": "phpstan analyse --memory-limit=512M"
     }
 }

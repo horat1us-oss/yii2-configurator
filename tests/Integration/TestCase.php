@@ -16,8 +16,8 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        $dsn      = getenv('DB_DSN')      ?: 'pgsql:host=127.0.0.1;port=5434;dbname=yii2_configurator_test';
-        $user     = getenv('DB_USER')     ?: 'postgres';
+        $dsn      = getenv('DB_DSN') ?: 'pgsql:host=127.0.0.1;port=5434;dbname=yii2_configurator_test';
+        $user     = getenv('DB_USER') ?: 'postgres';
         $password = getenv('DB_PASSWORD') ?: 'test';
 
         $this->db = new Connection([

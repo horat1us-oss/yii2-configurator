@@ -28,8 +28,7 @@ final readonly class ListFilter
         public bool $trim = true,
         public bool $removeEmpty = true,
         public bool $unique = true,
-    ) {
-    }
+    ) {}
 
     public function __invoke(mixed $value): mixed
     {
