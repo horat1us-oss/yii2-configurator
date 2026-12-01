@@ -38,7 +38,7 @@ class BootstrapTest extends TestCase
         $this->assertTrue(array_is_list($bootstrap->chain));
         $web = array_values(array_filter(
             $bootstrap->chain,
-            fn($element): bool => $element instanceof WebBootstrap
+            fn($element): bool => $element instanceof WebBootstrap,
         ));
         $this->assertCount(1, $web);
         $this->assertSame('configurator.manage', $web[0]->managePermission);
@@ -52,7 +52,7 @@ class BootstrapTest extends TestCase
         $this->assertCount(3, $bootstrap->chain);
         $web = array_values(array_filter(
             $bootstrap->chain,
-            fn($element): bool => $element instanceof WebBootstrap
+            fn($element): bool => $element instanceof WebBootstrap,
         ));
         $this->assertCount(1, $web);
         $this->assertNull($web[0]->managePermission);

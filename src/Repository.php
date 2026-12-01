@@ -122,7 +122,7 @@ readonly class Repository
     public function get(string $moduleKey, string $attr, mixed $default = null): string
     {
         $entry = Entry::findOne(['key' => $this->dbKey($moduleKey, $attr)]);
-        return $entry !== null ? $entry->value : (string)$default;
+        return $entry !== null ? $entry->value : (string) $default;
     }
 
     /**
@@ -157,7 +157,7 @@ readonly class Repository
             ->andWhere(['in', 'key', $dbKeys])
             ->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC]);
 
-        $total = (int)$query->count();
+        $total = (int) $query->count();
         $items = $query->offset(($page - 1) * $perPage)->limit($perPage)->all();
 
         return compact('items', 'total');
@@ -175,8 +175,8 @@ readonly class Repository
             return $value;
         }
         return match ($type->getName()) {
-            'bool' => (bool)(int)$value,
-            'int'  => (int)$value,
+            'bool' => (bool) (int) $value,
+            'int'  => (int) $value,
             'array' => $this->decodeArray($value),
             default => $value,
         };
@@ -192,7 +192,7 @@ readonly class Repository
         if (is_array($value)) {
             return json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
-        return (string)$value;
+        return (string) $value;
     }
 
     /**

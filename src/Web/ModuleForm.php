@@ -44,7 +44,7 @@ class ModuleForm extends Http\Form
         $this->module->setAttributes($this->request->bodyParams);
         Http\Exceptions\HttpValidationException::validateOrThrow($this->module);
 
-        $userId = \Yii::$app->user->isGuest ? null : (int)\Yii::$app->user->id;
+        $userId = \Yii::$app->user->isGuest ? null : (int) \Yii::$app->user->id;
         $repository->saveModule($this->module, $userId);
         $repository->loadModule($this->module);
 
